@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Форма авторизации | Native</title>
+  
+</head>
+<body>
+  <!-- Skip-link для доступности -->
+  <a class="skip-link" href="#login-form">Перейти к форме входа</a>
+
+  <!-- Шапка страницы -->
+  <header class="page-header">
+    <p class="logo">AuthForm</p>
+
+    <nav class="header-nav" aria-label="Вспомогательная навигация">
+      <a href="#">Помощь</a>
+    </nav>
+  </header>
+
+  <!-- Основная часть -->
+  <main class="page-main">
+    <section class="auth" aria-labelledby="auth-title">
+      <h1 class="auth__title" id="auth-title">Вход в аккаунт</h1>
+
+      <form class="form" id="login-form" novalidate>
+        <!-- Вход через соцсети -->
+        <div
+          class="social"
+          role="group"
+          aria-label="Вход через социальные сети"
+        >
+          <button
+            type="button"
+            class="social__button"
+            data-provider="VK"
+            aria-label="Войти через VK"
+          >
+            VK
+          </button>
+
+          <button
+            type="button"
+            class="social__button"
+            data-provider="Telegram"
+            aria-label="Войти через Telegram"
+          >
+            Telegram
+          </button>
+
+          <button
+            type="button"
+            class="social__button"
+            data-provider="Google"
+            aria-label="Войти через Google"
+          >
+            Google
+          </button>
+        </div>
+
+        <p class="separator">
+          <span>или</span>
+        </p>
+
+        <!-- Логин -->
+        <div class="field" data-field="login">
+          <label class="field__label" for="login">Email</label>
+
+          <input
+            class="field__input"
+            id="login"
+            name="login"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            placeholder="demo@example.com"
+            aria-describedby="login-error login-hint"
+            required
+          />
+
+          <p class="field__error" id="login-error" aria-live="polite"></p>
+        </div>
+
+        <!-- Пароль -->
+        <div class="field" data-field="password">
+          <label class="field__label" for="password">Пароль</label>
+
+          <div class="password-control">
+            <input
+              class="field__input"
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Demo123!"
+              aria-describedby="password-error"
+              required
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              id="toggle-password"
+              aria-controls="password"
+              aria-pressed="false"
+            >
+              Показать
+            </button>
+          </div>
+
+          <p class="field__error" id="password-error" aria-live="polite"></p>
+        </div>
+
+        <!-- Сохранять сессию -->
+        <label class="checkbox">
+          <input
+            class="checkbox__input"
+            type="checkbox"
+            id="remember"
+            name="remember"
+          />
+
+          <span class="checkbox__box" aria-hidden="true"></span>
+          <span class="checkbox__text">Сохранять сессию</span>
+        </label>
+
+        <!-- Кнопка входа -->
+        <button class="button" type="submit" id="submit-button">
+          <span class="button__text">Войти</span>
+        </button>
+
+        <!-- Статус формы -->
+        <p
+          class="form-status"
+          id="form-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <!-- Подсказка для проверки -->
+        <p class="form-hint" id="login-hint">
+          Демо-доступ:
+          <strong>demo@example.com</strong>
+          /
+          <strong>Demo123!</strong>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Подвал страницы -->
+  <footer class="page-footer">
+    <small>
+      © 2026 Осташев Илья Рис-25-3. Версия 2.0
+    </small>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

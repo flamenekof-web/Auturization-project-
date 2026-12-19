@@ -1,0 +1,553 @@
+:root {
+  --bg: #0f172a;
+  --card: rgba(17, 24, 39, 0.92);
+  --text: #f9fafb;
+  --muted: #9ca3af;
+  --border: #374151;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --error: #ef4444;
+  --success: #22c55e;
+}
+
+/*
+  Сброс/переопределение нативных стилей:
+  убираем базовое оформление браузерных элементов,
+  чтобы все контролы выглядели кастомно.
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+/* Селектор по тегу */
+body {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(
+    120deg,
+    #0f172a,
+    #111827,
+    #1d4ed8,
+    #0f172a
+  );
+  background-size: 300% 300%;
+  animation: gradientBackground 16s ease infinite;
+}
+
+/* Переопределение стилей заголовков и текста */
+h1,
+h2,
+h3,
+p,
+small {
+  margin: 0;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Переопределение нативных контролов */
+button,
+input {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Доступность: видимый фокус */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip-link для клавиатурной навигации */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 16px;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 10px;
+  z-index: 20;
+}
+
+.skip-link:focus-visible {
+  left: 16px;
+}
+
+/* Шапка */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  color: var(--muted);
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.header-nav a {
+  padding: 8px 10px;
+  border-radius: 8px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.header-nav a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Основная область */
+.page-main {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.auth {
+  width: min(460px, 100%);
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.auth__title {
+  margin-bottom: 22px;
+}
+
+/* Соцсети */
+.social {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+/* Селектор по классу */
+.social__button {
+  padding: 12px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+/* Псевдоселектор по классу */
+.social__button:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.social__button:focus-visible {
+  outline-color: var(--accent);
+}
+
+/* Разделитель */
+.separator {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.separator::before,
+.separator::after {
+  content: "";
+  height: 1px;
+  background: var(--border);
+}
+
+/* Поля формы */
+.field {
+  margin-bottom: 16px;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.field__input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.field__input::placeholder {
+  color: rgba(156, 163, 175, 0.75);
+}
+
+/* Псевдоселектор по классу */
+.field__input:hover {
+  border-color: rgba(59, 130, 246, 0.65);
+}
+
+/* Псевдоселектор по классу */
+.field__input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22);
+}
+
+/* Невалидное состояние + анимация дрожания */
+.field--invalid .field__input {
+  border-color: var(--error);
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.16);
+  animation: shake 0.35s ease;
+}
+
+.field__error {
+  min-height: 18px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--error);
+}
+
+/* Пароль: поле + кнопка показать/скрыть */
+.password-control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.password-toggle {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.password-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+/* Кастомный чекбокс */
+.checkbox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.checkbox__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.checkbox__box {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: inline-grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.checkbox__box::after {
+  content: "";
+  width: 6px;
+  height: 10px;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.2s ease;
+}
+
+/* Псевдоселектор по классу */
+.checkbox__input:checked + .checkbox__box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.checkbox__input:checked + .checkbox__box::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.checkbox__input:focus-visible + .checkbox__box {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Кнопка отправки */
+.button {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.button--loading .button__text {
+  opacity: 0.85;
+}
+
+.button--loading::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+}
+
+/* Статус формы */
+.form-status {
+  min-height: 22px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.form-status--success {
+  color: var(--success);
+}
+
+.form-status--error {
+  color: var(--error);
+}
+
+.form-status--info {
+  color: var(--accent);
+}
+
+/* Селектор по идентификатору */
+#login-form {
+  width: 100%;
+}
+
+/* Селектор по идентификатору */
+#form-status:empty {
+  margin-top: 0;
+  min-height: 0;
+}
+
+.form-hint {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Селектор по атрибуту */
+input[autocomplete="email"] {
+  letter-spacing: 0.2px;
+}
+
+/* Селектор по атрибуту */
+input[type="password"] {
+  font-family: inherit;
+}
+
+/* Конфетти */
+.confetti-piece {
+  position: fixed;
+  top: -10vh;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.95;
+  animation: confettiFall linear forwards;
+}
+
+/* Keyframe-анимации */
+@keyframes gradientBackground {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-6px);
+  }
+
+  40% {
+    transform: translateX(6px);
+  }
+
+  60% {
+    transform: translateX(-4px);
+  }
+
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(115vh) rotate(720deg);
+    opacity: 0.8;
+  }
+}
+
+/* Адаптивность */
+
+/* Планшеты и узкие ноутбуки */
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .auth {
+    padding: 22px;
+  }
+
+  .social {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Мобильные телефоны */
+@media (max-width: 480px) {
+  .page-main {
+    padding: 16px;
+  }
+
+  .auth {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .social {
+    grid-template-columns: 1fr;
+  }
+
+  .password-control {
+    grid-template-columns: 1fr;
+  }
+
+  .password-toggle {
+    justify-self: start;
+  }
+}
+
+/* Доступность: уважение к настройкам уменьшенного движения */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
